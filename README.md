@@ -62,3 +62,17 @@ Frontend: https://greencart-gs.vercel.app
 
 ## 📁 Project Structure
 
+greencart/
+│
+├── client/ # Frontend (React + Vite)
+│ ├── src/
+│ ├── public/
+│ ├── package.json
+│
+├── server/ # Backend (Node + Express)
+│ ├── routes/
+│ ├── controllers/
+│ ├── models/
+│ ├── package.json
+│
+└── README.md
