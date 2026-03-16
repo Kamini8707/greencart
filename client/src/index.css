@@ -9,5 +9,9 @@
 
 @theme {
   --color-primary: #4fbf8b;
-  --color-secondary: #44ae7c;
+  --color-primary-dull: #44ae7c;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
