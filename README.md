@@ -7,8 +7,7 @@ It allows users to browse grocery products, add items to cart, place orders with
 
 ## 🚀 Live Demo
 
-Frontend: https://greencart-gs.vercel.app  
-(Replace with your deployment link if different)
+Frontend:greencart-topaz-kappa.vercel.app 
 
 ---
 
