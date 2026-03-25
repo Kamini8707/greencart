@@ -1,78 +1,213 @@
-# 🛒 GreenCart – Full Stack Grocery Delivery Website
+# 🛒 GreenCart – Grocery Delivery Website
 
-GreenCart is a full-stack grocery delivery eCommerce web application built using the MERN stack (MongoDB, Express.js, React.js, Node.js).  
-It allows users to browse grocery products, add items to cart, place orders with online payment integration, and enables sellers/admins to manage products.
+GreenCart is a **full-stack grocery delivery web application** that allows users to browse products, add items to their cart, place orders, and make secure payments online.  
+The platform also provides an **admin panel** to manage products, orders, and users.
 
----
-
-## 🚀 Live Demo
-
-Frontend: https://greencart-gs.vercel.app  
-(Replace with your deployment link if different)
+This project is built using the **MERN stack (MongoDB, Express.js, React.js, Node.js)** and integrates **Stripe for online payments**.
 
 ---
+## 🌐 Live Deployment
 
-## 🧑‍💻 Tech Stack
+Frontend: https://greencart-topaz-kappa.vercel.app/
+Backend: https://greencart-backend-tawny.vercel.app/
 
-### Frontend
-- React.js (Vite)
-- Tailwind CSS
-- React Router DOM
-- Context API (State Management)
-- Axios
-
-### Backend
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-
-### Payment Gateway
-- Stripe Integration
-
-### Deployment
-- Vercel (Frontend)
-- (Backend deployment platform if applicable)
-
----
-
-## ✨ Features
+## 🚀 Features
 
 ### 👤 User Features
+- User authentication (Signup / Login)
 - Browse grocery products
-- View product details
-- Add to cart / Remove from cart
-- Update item quantity
-- Place orders
-- Secure online payment using Stripe
-- Order history tracking
+- Search and filter products
+- Add products to cart
+- Update cart quantity
+- Secure checkout
+- Online payment using **Stripe**
+- View order history
 
-### 🛍 Seller/Admin Features
-- Seller login authentication
+### 🛠 Admin Features
 - Add new grocery products
-- Upload product images
-- Manage product listings
-- View customer orders
-
-### 💳 Payment
-- Stripe payment gateway integration
-- Secure checkout system
+- Update product details
+- Delete products
+- View all orders
+- Manage product inventory
 
 ---
 
-## 📁 Project Structure
+## 🧰 Tech Stack
 
-greencart/
+### Frontend
+- React.js  
+- Axios  
+- React Router  
+- CSS / Tailwind / Bootstrap  
+
+### Backend
+- Node.js  
+- Express.js  
+
+### Database
+- MongoDB  
+- Mongoose  
+
+### Payment Integration
+- Stripe API  
+
+### Other Tools
+- Git & GitHub  
+- Postman  
+- VS Code  
+
+---
+
+## 📂 Project Structure
+
+```
+GreenCart
 │
-├── client/ # Frontend (React + Vite)
-│ ├── src/
-│ ├── public/
-│ ├── package.json
+├── client
+│   ├── src
+│   │   ├── components
+│   │   ├── pages
+│   │   ├── context
+│   │   └── App.js
 │
-├── server/ # Backend (Node + Express)
-│ ├── routes/
-│ ├── controllers/
-│ ├── models/
-│ ├── package.json
+├── server
+│   ├── controllers
+│   ├── models
+│   ├── routes
+│   ├── middleware
+│   └── server.js
 │
 └── README.md
+```
+
+---
+
+## ⚙️ Installation & Setup
+
+### 1️⃣ Clone the repository
+
+```bash
+git clone https://github.com/yourusername/greencart.git
+cd greencart
+```
+
+---
+
+### 2️⃣ Install dependencies
+
+#### Install server dependencies
+
+```bash
+cd server
+npm install
+```
+
+#### Install client dependencies
+
+```bash
+cd client
+npm install
+```
+
+---
+
+### 3️⃣ Configure Environment Variables
+
+Create a **.env** file inside the **server folder**.
+
+Example:
+
+```
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+STRIPE_SECRET_KEY=your_stripe_secret_key
+```
+
+---
+
+### 4️⃣ Run the application
+
+#### Start backend server
+
+```bash
+cd server
+npm run dev
+```
+
+#### Start frontend
+
+```bash
+cd client
+npm start
+```
+
+---
+
+## 💳 Stripe Payment Integration
+
+GreenCart uses **Stripe API** for secure payments.
+
+Steps:
+1. Create a Stripe account.
+2. Get your **Secret Key** and **Publishable Key**.
+3. Add the keys in your `.env` file.
+4. Use Stripe Checkout during order placement.
+
+---
+
+## 📸 Screenshots
+
+(Add screenshots here)
+
+Example:
+- Home Page  
+- Product Page  
+- Cart Page  
+- Checkout Page  
+- Admin Dashboard  
+
+---
+
+## 📈 Future Improvements
+
+- Product recommendation system
+- Order tracking
+- Mobile responsive improvements
+- Multiple payment methods
+- Email notifications
+
+---
+
+## 🤝 Contributing
+
+Contributions are welcome!
+
+1. Fork the repository
+2. Create a new branch
+
+```bash
+git checkout -b feature-name
+```
+
+3. Commit changes
+
+```bash
+git commit -m "Added new feature"
+```
+
+4. Push and create Pull Request
+
+```bash
+git push origin feature-name
+```
+
+---
+
+## 📄 License
+
+This project is licensed under the **MIT License**.
+
+---
+
+⭐ If you like this project, please give it a **star on GitHub**!
