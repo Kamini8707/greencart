@@ -23,11 +23,12 @@ export const placeOrderCOD = async (req, res) => {
     amount += Math.floor(amount * 0.02);
 
     await Order.create({
-      userId: req.user.id, // ✅ FIXED
+      userId: req.user.id, 
       items,
       amount,
       address,
       paymentType: "COD",
+      isPaid: true,
     });
 
     res.json({ success: true, message: "Order Placed Successfully" });
@@ -58,7 +59,7 @@ export const placeOrderStripe = async (req, res) => {
     }, 0);
 
     // Add 2% tax
-    amount += Math.floor(amount * 0.02);
+    amount = Math.round(amount * 1.02);
 
     const order = await Order.create({
       userId: req.user.id,
@@ -73,18 +74,21 @@ export const placeOrderStripe = async (req, res) => {
 
 
     // Create line items for stripe
-    const line_items = productData.map((item)=>{
-      return{
+    const line_items = productData.map((item) => {
+      const priceWithTax = item.price * 1.02;
+      const finalPrice = Math.round(priceWithTax * 100); // convert to paise
+
+      return {
         price_data: {
-          currency: 'inr',
-          product_data:{
+          currency: "inr",
+          product_data: {
             name: item.name,
           },
-          unit_amount: (item.price + item.price*0.02) *100
+          unit_amount: finalPrice,
         },
         quantity: item.quantity,
-      }
-    })
+      };
+    });
 
     // Create Session
     const session = await stripeInstance.checkout.sessions.create({
@@ -114,55 +118,38 @@ export const stripeWebhooks = async (req, res)=>{
 
     try {
       event = stripeInstance.webhooks.constructEvent(
-        request.body,
+        req.body,
         sig,
         process.env.STRIPE_WEBHOOK_SECRET
       );
     } catch (error) {
-      response.status(400).send(`Webhook Error: ${error.message}`)
+      return res.status(400).send(`Webhook Error: ${error.message}`)
     }
 
     // Handle the event
     switch (event.type) {
-      case "payment_intent.succeeded":{
-        const paymentIntent = event.data.object;
-        const paymentIntentId = paymentIntent.id;
+      case "checkout.session.completed": {
+        const session = event.data.object;
+        const { orderId, userId } = session.metadata;
 
-        // Getting Session metadata;
-        const session = await stripeInstance.checkout.sessions.list({
-          payment_intent: paymentIntentId,
-        });
-
-        const { orderId, userId } = session.data[0].metadata;
-
-        // Mark Payment as Paid
-
-        await Order.findByIdAndUpdate(orderId, {isPaid:true})
-        // Clear user Cart
-        await User.findByIdAndUpdate(userId, {cartItems: {}});
+        await Order.findByIdAndUpdate(orderId, { isPaid: true });
+        await User.findByIdAndUpdate(userId, { cartItems: {} });
         break;
       }
-        
-      case "payment_intent.payment_failed":{
-        const paymentIntent = event.data.object;
-        const paymentIntentId = paymentIntent.id;
 
-        // Getting Session metadata;
-        const session = await stripeInstance.checkout.sessions.list({
-          payment_intent: paymentIntentId,
-        });
+      case "checkout.session.expired": {
+        const session = event.data.object;
+        const { orderId } = session.metadata;
 
-        const { orderId } = session.data[0].metadata;
         await Order.findByIdAndDelete(orderId);
         break;
       }
-    
+
       default:
-        console.error(`Unhandled event type ${event.type}`)
-        break;
+        console.log(`Unhandled event type ${event.type}`);
     }
 
-    response.json({received: true});
+    res.json({received: true});
 
 }
 
