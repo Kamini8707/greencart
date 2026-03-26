@@ -1,35 +1,42 @@
-import React, { useEffect } from 'react'
-import { NavLink } from 'react-router-dom';
-import { assets } from '../assets/assets';
-import { useAppContext } from '../context/AppContext';
-import toast from 'react-hot-toast';
+import React, { useEffect } from "react";
+import { NavLink } from "react-router-dom";
+import { assets } from "../assets/assets";
+import { useAppContext } from "../context/AppContext";
+import toast from "react-hot-toast";
 
 const Navbar = () => {
-    const [open, setOpen] = React.useState(false);
-    const {user,setUser,  setShowUserLogin, navigate, setSearchQuery,searchQuery , getCartCount, axios} = useAppContext();
+  const [open, setOpen] = React.useState(false);
+  const {
+    user,
+    setUser,
+    setShowUserLogin,
+    navigate,
+    setSearchQuery,
+    searchQuery,
+    getCartCount,
+    axios,
+  } = useAppContext();
 
-    const logout = async ()=>{
-      try {
-        const { data }= await axios.get('/api/user/logout')
-        if(data.success){
-          toast.success(data.message)
-          setUser(null);
-          navigate("/");
-        }else{
-          toast.error(data.message)
-        }
-      } catch (error) {
-          toast.error(error.message)
+  const logout = async () => {
+    try {
+      const { data } = await axios.get("/api/user/logout");
+      if (data.success) {
+        toast.success(data.message);
+        setUser(null);
+        navigate("/");
+      } else {
+        toast.error(data.message);
       }
-        
-
+    } catch (error) {
+      toast.error(error.message);
     }
+  };
 
-    useEffect(()=>{
-       if(searchQuery.length>0){
-        navigate("/products");
-       }
-    },[searchQuery])
+  useEffect(() => {
+    if (searchQuery.length > 0) {
+      navigate("/products");
+    }
+  }, [searchQuery]);
   return (
     <nav className="flex items-center justify-between px-6 md:px-16 lg:px-24 xl:px-32 py-4 border-b border-gray-300 bg-white relative transition-all">
       <NavLink to="/" onClick={() => setOpen(false)}>
@@ -38,9 +45,15 @@ const Navbar = () => {
 
       {/* Desktop Menu */}
       <div className="hidden sm:flex items-center gap-8">
+        <NavLink
+          className="hover:text-primary hidden lg:flex items-center text-sm gap-2 border border-gray-300 px-3 rounded-full"
+          to="/seller"
+        >
+          Seller Dashboard
+        </NavLink>
         <NavLink to="/">Home</NavLink>
         <NavLink to="/products">All Product</NavLink>
-        <NavLink to="/">Contact</NavLink>
+        {/* <NavLink to="/">Contact</NavLink> */}
 
         <div className="hidden lg:flex items-center text-sm gap-2 border border-gray-300 px-3 rounded-full">
           <input
@@ -94,7 +107,7 @@ const Navbar = () => {
         )}
       </div>
 
-      <div className='flex items-center gap-6 sm:hidden'>
+      <div className="flex items-center gap-6 sm:hidden">
         <div
           onClick={() => navigate("/cart")}
           className="relative cursor-pointer"
@@ -136,9 +149,9 @@ const Navbar = () => {
               My Orders{" "}
             </NavLink>
           )}
-          <NavLink to="/" onClick={() => setOpen(false)}>
+          {/* <NavLink to="/" onClick={() => setOpen(false)}>
             Contact
-          </NavLink>
+          </NavLink> */}
 
           {!user ? (
             <button
@@ -162,6 +175,6 @@ const Navbar = () => {
       )}
     </nav>
   );
-}
+};
 
-export default Navbar
+export default Navbar;
