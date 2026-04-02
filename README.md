@@ -15,9 +15,10 @@ This project is built using the **MERN stack (MongoDB, Express.js, React.js, Nod
 ## 📂 GitHub Repository
 
 <a href="https://github.com/Kamini8707/greencart" target="_blank">View Source Code</a>
-## 🎥 Project Demo
 
-[▶ Watch Project Demo](https://youtu.be/-JjqpsgE1_w)
+
+## 🎥 Project Demo
+<a href="https://youtu.be/-JjqpsgE1_w" target="_blank">▶ Watch Demo Video</a>
 
 
 ## 📸 Screenshots
