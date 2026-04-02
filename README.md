@@ -11,6 +11,26 @@ This project is built using the **MERN stack (MongoDB, Express.js, React.js, Nod
 - Frontend: https://greencart-topaz-kappa.vercel.app/
 - Backend: https://greencart-backend-tawny.vercel.app/
 
+
+
+## 📸 Screenshots
+
+### 🏠 Home Page
+![Home](screenshots/Home.png)
+
+### 🛍 Products Page
+![Products](screenshots/Products.png)
+
+### 🛒 Cart Page
+![Cart](screenshots/cart.png)
+
+### 💳 Online Payment
+![Payment](screenshots/Online%20Payment.png)
+
+### 🛠 Seller Dashboard
+![Seller Dashboard](screenshots/Seller%20Dashboard.png)
+
+
 ## 🚀 Features
 
 ### 👤 User Features
@@ -154,20 +174,7 @@ Steps:
 3. Add the keys in your `.env` file.
 4. Use Stripe Checkout during order placement.
 
----
 
-## 📸 Screenshots
-
-(Add screenshots here)
-
-Example:
-- Home Page  
-- Product Page  
-- Cart Page  
-- Checkout Page  
-- Admin Dashboard  
-
----
 
 ## 📈 Future Improvements
 
