@@ -6,10 +6,11 @@ The platform also provides an **admin panel** to manage products, orders, and us
 This project is built using the **MERN stack (MongoDB, Express.js, React.js, Node.js)** and integrates **Stripe for online payments**.
 
 ---
-## 🌐 Live Deployment
 
-- Frontend: https://greencart-topaz-kappa.vercel.app/
-- Backend: https://greencart-backend-tawny.vercel.app/
+## 🌐 Live Links
+
+<a href="https://greencart-topaz-kappa.vercel.app/" target="_blank">Frontend Live</a>  
+<a href="https://greencart-backend-tawny.vercel.app/" target="_blank">Backend API</a>
 
 
 ## 🎥 Project Demo
