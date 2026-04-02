@@ -16,7 +16,7 @@ This project is built using the **MERN stack (MongoDB, Express.js, React.js, Nod
 
 <p align="center">
   <a href="https://youtu.be/-JjqpsgE1_w">
-    <img src="https://img.youtube.com/vi/-JjqpsgE1_w/0.jpg" alt="GreenCart Demo" width="600"/>
+    <img src="https://img.youtube.com/vi/-JjqpsgE1_w/maxresdefault.jpg" width="600" alt="Watch Demo"/>
   </a>
 </p>
 
