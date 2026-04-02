@@ -7,12 +7,14 @@ This project is built using the **MERN stack (MongoDB, Express.js, React.js, Nod
 
 ---
 
-## 🌐 Live Links
+## 🌐 Live Deployment
 
-<a href="https://greencart-topaz-kappa.vercel.app/" target="_blank">Frontend Live</a>  
-<a href="https://greencart-backend-tawny.vercel.app/" target="_blank">Backend API</a>
+<a href="https://greencart-topaz-kappa.vercel.app/" target="_blank">Frontend </a>  
+<a href="https://greencart-backend-tawny.vercel.app/" target="_blank">Backend </a>
 
+## 📂 GitHub Repository
 
+<a href="https://github.com/Kamini8707/greencart" target="_blank">View Source Code</a>
 ## 🎥 Project Demo
 
 [▶ Watch Project Demo](https://youtu.be/-JjqpsgE1_w)
