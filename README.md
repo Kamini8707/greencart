@@ -8,8 +8,8 @@ This project is built using the **MERN stack (MongoDB, Express.js, React.js, Nod
 ---
 ## 🌐 Live Deployment
 
-Frontend: https://greencart-topaz-kappa.vercel.app/
-Backend: https://greencart-backend-tawny.vercel.app/
+- Frontend: https://greencart-topaz-kappa.vercel.app/
+- Backend: https://greencart-backend-tawny.vercel.app/
 
 ## 🚀 Features
 
@@ -132,14 +132,14 @@ STRIPE_SECRET_KEY=your_stripe_secret_key
 
 ```bash
 cd server
-npm run dev
+node server.js
 ```
 
 #### Start frontend
 
 ```bash
 cd client
-npm start
+npm run dev
 ```
 
 ---
