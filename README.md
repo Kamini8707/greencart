@@ -14,11 +14,7 @@ This project is built using the **MERN stack (MongoDB, Express.js, React.js, Nod
 
 ## 🎥 Project Demo
 
-<p align="center">
-  <a href="https://youtu.be/-JjqpsgE1_w">
-    <img src="https://img.youtube.com/vi/-JjqpsgE1_w/maxresdefault.jpg" width="600" alt="Watch Demo"/>
-  </a>
-</p>
+[▶ Watch Project Demo](https://youtu.be/-JjqpsgE1_w)
 
 
 ## 📸 Screenshots
