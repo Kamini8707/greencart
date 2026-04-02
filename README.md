@@ -12,6 +12,11 @@ This project is built using the **MERN stack (MongoDB, Express.js, React.js, Nod
 - Backend: https://greencart-backend-tawny.vercel.app/
 
 
+## 🎥 Project Demo
+
+[![Watch the demo](https://img.youtube.com/vi/-JjqpsgE1_w/0.jpg)]
+(https://youtu.be/-JjqpsgE1_w)
+
 
 ## 📸 Screenshots
 
